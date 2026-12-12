@@ -1,0 +1,22 @@
+[INFO] Running DRC of <test_ctx_flat.gds>.
+[INFO] Results are put into </foss/designs/hw1/layout>.
+[INFO] Launching Magic DRC...
+[INFO] Launching KLayout DRC...
+---
+[INFO] Magic DRC is clean!
+[INFO] KLayout FEOL DRC is clean!
+[INFO] KLayout BEOL DRC is clean!
+[INFO] KLayout pin check DRC is clean!
+[INFO] KLayout zero-area DRC is clean!
+---
+CONGRATULATIONS! No DRC errors in <test_ctx_flat> found!
+      .-"""""-.
+    .'  _   _  '.
+   /   (o) (o)   \
+  |       <       |
+  |    \_____/    |
+   \             /
+    '.         .'
+      '-.....-'
+---
+[DONE] Bye!

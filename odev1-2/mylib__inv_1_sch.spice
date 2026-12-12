@@ -1,0 +1,5 @@
+* mylib__inv_1 reference netlist
+.subckt mylib__inv_1 A Y VPWR VGND VPB VNB
+XM1 Y A VGND VNB sky130_fd_pr__nfet_01v8 W=0.7 L=0.15
+XM2 Y A VPWR VPB sky130_fd_pr__pfet_01v8 W=1.2 L=0.15
+.ends

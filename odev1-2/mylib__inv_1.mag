@@ -1,0 +1,111 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1793695294
+<< error_p >>
+rect -38 290 338 640
+rect 76 80 135 220
+rect 165 80 224 220
+<< nwell >>
+rect -38 290 338 640
+<< pwell >>
+rect 0 0 300 290
+<< nmos >>
+rect 135 80 165 220
+<< pmos >>
+rect 135 344 165 584
+<< ndiff >>
+rect 76 204 135 220
+rect 76 96 88 204
+rect 122 96 135 204
+rect 76 80 135 96
+rect 165 204 224 220
+rect 165 112 178 204
+rect 212 112 224 204
+rect 165 80 224 112
+<< pdiff >>
+rect 76 568 135 584
+rect 76 360 88 568
+rect 122 360 135 568
+rect 76 344 135 360
+rect 165 524 224 584
+rect 165 360 178 524
+rect 212 360 224 524
+rect 165 344 224 360
+<< ndiffc >>
+rect 88 96 122 204
+rect 178 112 212 204
+<< pdiffc >>
+rect 88 360 122 568
+rect 178 360 212 524
+<< poly >>
+rect 135 584 165 610
+rect 135 310 165 344
+rect 84 294 165 310
+rect 84 260 94 294
+rect 128 260 165 294
+rect 84 244 165 260
+rect 135 220 165 244
+rect 135 54 165 80
+<< polycont >>
+rect 94 260 128 294
+<< locali >>
+rect 0 657 300 696
+rect 0 623 33 657
+rect 67 623 133 657
+rect 167 623 233 657
+rect 267 623 300 657
+rect 0 584 300 623
+rect 88 568 122 584
+rect 88 344 122 360
+rect 178 524 212 540
+rect 178 298 212 360
+rect 34 260 94 294
+rect 128 260 144 294
+rect 178 262 266 298
+rect 88 204 122 220
+rect 178 204 212 262
+rect 178 96 212 112
+rect 88 56 122 96
+rect 0 17 300 56
+rect 0 -17 33 17
+rect 67 -17 133 17
+rect 167 -17 233 17
+rect 267 -17 300 17
+rect 0 -56 300 -17
+<< viali >>
+rect 33 623 67 657
+rect 133 623 167 657
+rect 233 623 267 657
+rect 33 -17 67 17
+rect 133 -17 167 17
+rect 233 -17 267 17
+<< metal1 >>
+rect 0 657 300 696
+rect 0 623 33 657
+rect 67 623 133 657
+rect 167 623 233 657
+rect 267 623 300 657
+rect 0 584 300 623
+rect 0 17 300 56
+rect 0 -17 33 17
+rect 67 -17 133 17
+rect 167 -17 233 17
+rect 267 -17 300 17
+rect 0 -56 300 -17
+<< labels >>
+rlabel locali 34 260 144 294 0 A
+port 1 nsew signal input
+rlabel locali 178 262 266 298 0 Y
+port 2 nsew signal output
+rlabel metal1 0 584 300 696 0 VPWR
+port 3 nsew power bidirectional
+rlabel metal1 0 -56 300 56 0 VGND
+port 4 nsew ground bidirectional
+rlabel nwell 20 400 60 440 0 VPB
+port 5 nsew power bidirectional
+rlabel pwell 20 160 60 200 0 VNB
+port 6 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 300 640
+<< end >>

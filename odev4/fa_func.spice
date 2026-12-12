@@ -1,0 +1,41 @@
+* fa_func.spice : functional test of fa_top
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include fa_top_pex.spice
+Vdd vdd 0 1.8
+Va a 0 PULSE(0 1.8 1n 50p 50p 0.95n 2n)
+Vb b 0 PULSE(0 1.8 2n 50p 50p 1.95n 4n)
+Vc cin 0 PULSE(0 1.8 4n 50p 50p 3.95n 8n)
+* pin order: A B Cin S Cout VPWR VGND
+Xdut a b cin s cout vdd 0 fa_top
+Cs s 0 5e-15
+Cc cout 0 5e-15
+.control
+tran 1p 8n
+meas tran s0 find v(s) at=0.8n
+meas tran s1 find v(s) at=1.8n
+meas tran s2 find v(s) at=2.8n
+meas tran s3 find v(s) at=3.8n
+meas tran s4 find v(s) at=4.8n
+meas tran s5 find v(s) at=5.8n
+meas tran s6 find v(s) at=6.8n
+meas tran s7 find v(s) at=7.8n
+meas tran c0 find v(cout) at=0.8n
+meas tran c1 find v(cout) at=1.8n
+meas tran c2 find v(cout) at=2.8n
+meas tran c3 find v(cout) at=3.8n
+meas tran c4 find v(cout) at=4.8n
+meas tran c5 find v(cout) at=5.8n
+meas tran c6 find v(cout) at=6.8n
+meas tran c7 find v(cout) at=7.8n
+echo " Cin B A | S Cout expected | S [V] Cout [V]"
+echo " 0 0 0 | 0 0 | $&s0 $&c0"
+echo " 0 0 1 | 1 0 | $&s1 $&c1"
+echo " 0 1 0 | 1 0 | $&s2 $&c2"
+echo " 0 1 1 | 0 1 | $&s3 $&c3"
+echo " 1 0 0 | 1 0 | $&s4 $&c4"
+echo " 1 0 1 | 0 1 | $&s5 $&c5"
+echo " 1 1 0 | 0 1 | $&s6 $&c6"
+echo " 1 1 1 | 1 1 | $&s7 $&c7"
+plot v(a) v(b)+2 v(cin)+4 v(s)+6 v(cout)+8
+.endc
+.end

@@ -1,0 +1,55 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * mux2_func.spice : functional test of mux2_top
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+a                                            0
+b                                            0
+s                                            0
+xdut.sn                                    1.8
+xdut.n1                                    1.8
+xdut.n2                                    1.8
+y                                  3.54078e-07
+vs#branch                                    0
+vb#branch                                    0
+va#branch                                    0
+vdd#branch                        -1.83864e-10
+
+ Reference value :  0.00000e+00 Reference value :  2.38650e-09 Reference value :  4.76650e-09 Reference value :  7.19350e-09
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+
+No. of Data Rows : 8050
+y0                  =  3.54078e-07
+y1                  =  1.80000e+00
+y2                  =  5.21553e-07
+y3                  =  1.80000e+00
+y4                  =  3.54131e-07
+y5                  =  7.89190e-07
+y6                  =  1.79984e+00
+y7                  =  1.79995e+00
+ S B A | Y expected | Y measured [V]
+ 0 0 0 | 0 | 3.54078E-07
+ 0 0 1 | 1 | 1.8
+ 0 1 0 | 0 | 5.21553E-07
+ 0 1 1 | 1 | 1.8
+ 1 0 0 | 0 | 3.54131E-07
+ 1 0 1 | 0 | 7.89189E-07
+ 1 1 0 | 1 | 1.79984
+ 1 1 1 | 1 | 1.79995
+Note: Simulation executed from .control section 

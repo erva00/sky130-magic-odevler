@@ -1,0 +1,22 @@
+* fa_carry.spice : carry delay of fa_top
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include fa_top_pex.spice
+Vdd vdd 0 1.8
+Va a 0 1.8
+Vb b 0 0
+Vc cin 0 PULSE(0 1.8 1n 50p 50p 1.95n 4n)
+* pin order: A B Cin S Cout VPWR VGND
+Xdut a b cin s cout vdd 0 fa_top
+Cs s 0 5e-15
+Cc cout 0 5e-15
+.control
+tran 1p 5n
+* Cout follows Cin (non-inverting)
+meas tran tc_rise trig v(cin) val=0.9 rise=1 targ v(cout) val=0.9 rise=1
+meas tran tc_fall trig v(cin) val=0.9 fall=1 targ v(cout) val=0.9 fall=1
+* S is the inverse of Cin
+meas tran ts_fall trig v(cin) val=0.9 rise=1 targ v(s) val=0.9 fall=1
+meas tran ts_rise trig v(cin) val=0.9 fall=1 targ v(s) val=0.9 rise=1
+plot v(cin) v(cout)+2 v(s)+4 v(xdut.m4)+6
+.endc
+.end

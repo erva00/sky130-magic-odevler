@@ -1,0 +1,17 @@
+* nand2_func.spice : truth table of mylib__nand2_1
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include mylib__nand2_1_pex.spice
+Vdd vdd 0 1.8
+Va a 0 PULSE(0 1.8 1n 50p 50p 2n 4n)
+Vb b 0 PULSE(0 1.8 3n 50p 50p 4n 8n)
+X1 a b y vdd 0 vdd 0 mylib__nand2_1
+Cl y 0 5f
+.control
+tran 1p 8n
+meas tran y00 find v(y) at=0.8n
+meas tran y10 find v(y) at=2.8n
+meas tran y01 find v(y) at=4.8n
+meas tran y11 find v(y) at=6.8n
+plot v(a) v(b)+2 v(y)+4
+.endc
+.end

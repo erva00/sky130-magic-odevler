@@ -1,0 +1,47 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * fa_carry.spice : carry delay of fa_top
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+a                                          1.8
+b                                            0
+cin                                          0
+xdut.p                                     1.8
+xdut.m3                                    1.8
+xdut.m2                            3.54078e-07
+xdut.m5                            3.54078e-07
+xdut.m4                                    1.8
+xdut.m6                                    1.8
+s                                          1.8
+cout                               3.54078e-07
+xdut.m1                                    1.8
+vc#branch                                    0
+vb#branch                                    0
+va#branch                                    0
+vdd#branch                        -5.51632e-10
+
+ Reference value :  0.00000e+00 Reference value :  1.33350e-09 Reference value :  2.71350e-09 Reference value :  4.09150e-09
+No. of Data Rows : 5020
+tc_rise             =  1.30219e-10 targ=  1.15522e-09 trig=  1.02500e-09
+tc_fall             =  1.26989e-10 targ=  3.15199e-09 trig=  3.02500e-09
+ts_fall             =  1.73549e-10 targ=  1.19855e-09 trig=  1.02500e-09
+
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+ts_rise             =  1.68366e-10 targ=  3.19337e-09 trig=  3.02500e-09
+Note: Simulation executed from .control section 

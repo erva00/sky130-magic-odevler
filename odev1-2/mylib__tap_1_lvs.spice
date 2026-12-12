@@ -1,0 +1,5 @@
+* NGSPICE file created from mylib__tap_1.ext - technology: sky130A
+
+.subckt mylib__tap_1 VPWR VGND
+.ends
+

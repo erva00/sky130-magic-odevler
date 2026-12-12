@@ -1,0 +1,3 @@
+* mylib__tap_1 reference netlist
+.subckt mylib__tap_1 VPWR VGND
+.ends

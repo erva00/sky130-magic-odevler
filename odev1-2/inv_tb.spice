@@ -1,0 +1,46 @@
+* inv_tb.spice : post-layout testbench for mylib__inv_1
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include mylib__inv_1_pex.spice
+.param supply=1.8
+
+Vdd vdd 0 {supply}
+Vin in 0 PULSE(0 {supply} 1n 50p 50p 2n 4n)
+
+* DUT. Pin order: A Y VPWR VGND VPB VNB
+Xdut in out vdd 0 vdd 0 mylib__inv_1
+
+* FO4 load: four inverters on the output
+Xl1 out o1 vdd 0 vdd 0 mylib__inv_1
+Xl2 out o2 vdd 0 vdd 0 mylib__inv_1
+Xl3 out o3 vdd 0 vdd 0 mylib__inv_1
+Xl4 out o4 vdd 0 vdd 0 mylib__inv_1
+
+.control
+set color0=white
+set color1=black
+set xbrushwidth=3
+set xgridwidth=1
+
+dc Vin 0 1.8 1m
+let gain = deriv(v(out))
+let diff = v(out) - v(in)
+meas dc VM find v(in) when diff=0
+meas dc VIL find v(in) when gain=-1 cross=1
+meas dc VIH find v(in) when gain=-1 cross=2
+meas dc VOH max v(out)
+meas dc VOL min v(out)
+plot v(in) v(out)
+
+tran 1p 10n
+meas tran tphl trig v(in) val=0.9 rise=1 targ v(out) val=0.9 fall=1
+meas tran tplh trig v(in) val=0.9 fall=1 targ v(out) val=0.9 rise=1
+meas tran trise trig v(out) val=0.18 rise=1 targ v(out) val=1.62 rise=1
+meas tran tfall trig v(out) val=1.62 fall=1 targ v(out) val=0.18 fall=1
+
+meas tran iavg avg i(Vdd) from=1n to=9n
+meas tran qin integ i(Vin) from=0.9n to=3n
+let cin = abs(qin)/1.8
+print cin
+plot v(in) v(out)
+.endc
+.end

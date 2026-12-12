@@ -1,0 +1,133 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1796904669
+<< viali >>
+rect 133 263 167 297
+rect 333 263 367 297
+rect 533 263 567 297
+rect 633 263 667 297
+rect 733 263 767 297
+rect 233 -297 267 -263
+rect 333 -297 367 -263
+rect 433 -297 467 -263
+rect 633 -297 667 -263
+rect 733 -297 767 -263
+rect 833 -297 867 -263
+<< metal1 >>
+rect 118 297 224 306
+rect 118 263 133 297
+rect 167 263 224 297
+rect 118 254 224 263
+rect 276 254 282 306
+rect 318 297 582 306
+rect 318 263 333 297
+rect 367 263 533 297
+rect 567 263 582 297
+rect 318 254 582 263
+rect 618 297 682 306
+rect 618 263 633 297
+rect 667 263 682 297
+rect 618 254 682 263
+rect 718 254 724 306
+rect 776 254 782 306
+rect 520 -20 580 20
+rect 218 -306 224 -254
+rect 276 -306 282 -254
+rect 318 -263 382 -254
+rect 318 -297 333 -263
+rect 367 -297 382 -263
+rect 318 -306 382 -297
+rect 418 -263 682 -254
+rect 418 -297 433 -263
+rect 467 -297 633 -263
+rect 667 -297 682 -263
+rect 418 -306 682 -297
+rect 718 -306 724 -254
+rect 776 -306 782 -254
+rect 818 -263 882 -254
+rect 818 -297 833 -263
+rect 867 -297 882 -263
+rect 818 -306 882 -297
+<< via1 >>
+rect 24 614 76 666
+rect 224 254 276 306
+rect 724 297 776 306
+rect 724 263 733 297
+rect 733 263 767 297
+rect 767 263 776 297
+rect 724 254 776 263
+rect 224 -263 276 -254
+rect 224 -297 233 -263
+rect 233 -297 267 -263
+rect 267 -297 276 -263
+rect 224 -306 276 -297
+rect 724 -263 776 -254
+rect 724 -297 733 -263
+rect 733 -297 767 -263
+rect 767 -297 776 -263
+rect 724 -306 776 -297
+rect 24 -666 76 -614
+<< metal2 >>
+rect 18 614 24 666
+rect 76 614 82 666
+rect 18 -614 82 614
+rect 218 254 224 306
+rect 276 254 282 306
+rect 218 -254 282 254
+rect 218 -306 224 -254
+rect 276 -306 282 -254
+rect 718 254 724 306
+rect 776 254 782 306
+rect 718 -254 782 254
+rect 718 -306 724 -254
+rect 776 -306 782 -254
+rect 18 -666 24 -614
+rect 76 -666 82 -614
+use mylib__tap_1  T1
+timestamp 1793695314
+transform 1 0 0 0 1 0
+box -38 -56 138 696
+use mylib__tap_1  T2
+timestamp 1793695314
+transform 1 0 800 0 1 0
+box -38 -56 138 696
+use mylib__tap_1  T3
+timestamp 1793695314
+transform 1 0 0 0 -1 0
+box -38 -56 138 696
+use mylib__inv_1  X0
+timestamp 1796904259
+transform 1 0 100 0 1 0
+box -38 -56 338 696
+use mylib__nand2_1  X1
+timestamp 1796756151
+transform 1 0 400 0 1 0
+box -38 -56 438 696
+use mylib__nand2_1  X2
+timestamp 1796756151
+transform 1 0 100 0 -1 0
+box -38 -56 438 696
+use mylib__nand2_1  X3
+timestamp 1796756151
+transform 1 0 500 0 -1 0
+box -38 -56 438 696
+<< labels >>
+rlabel metal1 636 266 664 294 0 A
+port 1 nsew signal input
+rlabel metal1 336 -294 364 -266 0 B
+port 2 nsew signal input
+rlabel metal1 186 266 214 294 0 S
+port 3 nsew signal input
+rlabel metal1 836 -294 864 -266 0 Y
+port 4 nsew signal output
+rlabel metal2 36 386 64 414 0 VPWR
+port 5 nsew power bidirectional
+rlabel metal1 536 -14 564 14 0 VGND
+port 6 nsew ground bidirectional
+rlabel metal1 436 266 464 294 0 SN
+rlabel metal1 536 -294 564 -266 0 n2
+rlabel metal2 736 86 764 114 0 n1
+<< properties >>
+string FIXED_BBOX 0 -640 900 640
+<< end >>

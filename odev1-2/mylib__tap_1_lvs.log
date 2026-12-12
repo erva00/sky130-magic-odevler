@@ -1,0 +1,16 @@
+
+Cell mylib__tap_1 (0) disconnected node: VPWR
+Cell mylib__tap_1 (0) disconnected node: VGND
+Cell mylib__tap_1 (1) disconnected node: VPWR
+Cell mylib__tap_1 (1) disconnected node: VGND
+
+Subcircuit pins:
+Circuit 1: mylib__tap_1                    |Circuit 2: mylib__tap_1                    
+-------------------------------------------|-------------------------------------------
+VPWR                                       |VPWR                                       
+VGND                                       |VGND                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes mylib__tap_1 and mylib__tap_1 are equivalent.
+
+Final result: Verify:  cell mylib__tap_1_sch.spice has no elements and/or nodes.  Not checked.

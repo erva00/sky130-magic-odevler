@@ -1,0 +1,32 @@
+* mux2_func.spice : functional test of mux2_top
+.lib /foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+.include mux2_top_pex.spice
+Vdd vdd 0 1.8
+Va a 0 PULSE(0 1.8 1n 50p 50p 0.95n 2n)
+Vb b 0 PULSE(0 1.8 2n 50p 50p 1.95n 4n)
+Vs s 0 PULSE(0 1.8 4n 50p 50p 3.95n 8n)
+* pin order: A B S Y VPWR VGND
+Xdut a b s y vdd 0 mux2_top
+Cl y 0 5e-15
+.control
+tran 1p 8n
+meas tran y0 find v(y) at=0.8n
+meas tran y1 find v(y) at=1.8n
+meas tran y2 find v(y) at=2.8n
+meas tran y3 find v(y) at=3.8n
+meas tran y4 find v(y) at=4.8n
+meas tran y5 find v(y) at=5.8n
+meas tran y6 find v(y) at=6.8n
+meas tran y7 find v(y) at=7.8n
+echo " S B A | Y expected | Y measured [V]"
+echo " 0 0 0 | 0 | $&y0"
+echo " 0 0 1 | 1 | $&y1"
+echo " 0 1 0 | 0 | $&y2"
+echo " 0 1 1 | 1 | $&y3"
+echo " 1 0 0 | 0 | $&y4"
+echo " 1 0 1 | 0 | $&y5"
+echo " 1 1 0 | 1 | $&y6"
+echo " 1 1 1 | 1 | $&y7"
+plot v(a) v(b)+2 v(s)+4 v(y)+6
+.endc
+.end

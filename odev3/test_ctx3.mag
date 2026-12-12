@@ -1,0 +1,36 @@
+magic
+tech sky130A
+timestamp 1796756643
+use mylib__inv_1  mylib__inv_1_0
+timestamp 1793695294
+transform 1 0 50 0 1 0
+box -19 -28 169 348
+use mylib__nand2_1  mylib__nand2_1_0
+timestamp 1796756151
+transform 1 0 200 0 1 0
+box -19 -28 219 348
+use mylib__nand2_1  mylib__nand2_1_1
+timestamp 1796756151
+transform -1 0 800 0 1 0
+box -19 -28 219 348
+use mylib__nand2_1  mylib__nand2_1_2
+timestamp 1796756151
+transform 1 0 250 0 -1 0
+box -19 -28 219 348
+use mylib__nor2_1  mylib__nor2_1_0
+timestamp 1796756464
+transform 1 0 400 0 1 0
+box -19 -28 219 348
+use mylib__nor2_1  mylib__nor2_1_1
+timestamp 1796756464
+transform 1 0 0 0 -1 0
+box -19 -28 219 348
+use mylib__tap_1  mylib__tap_1_0
+timestamp 1793695314
+transform 1 0 0 0 1 0
+box -19 -28 69 348
+use mylib__tap_1  mylib__tap_1_1
+timestamp 1793695314
+transform 1 0 200 0 -1 0
+box -19 -28 69 348
+<< end >>

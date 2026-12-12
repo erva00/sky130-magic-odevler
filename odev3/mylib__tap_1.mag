@@ -1,0 +1,56 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1793695314
+<< nwell >>
+rect -38 290 138 640
+<< pwell >>
+rect 0 0 100 290
+<< psubdiff >>
+rect 28 88 72 112
+rect 28 54 33 88
+rect 67 54 72 88
+rect 28 28 72 54
+<< nsubdiff >>
+rect 28 576 72 600
+rect 28 542 33 576
+rect 67 542 72 576
+rect 28 516 72 542
+<< psubdiffcont >>
+rect 33 54 67 88
+<< nsubdiffcont >>
+rect 33 542 67 576
+<< locali >>
+rect 0 657 100 696
+rect 0 623 33 657
+rect 67 623 100 657
+rect 0 584 100 623
+rect 33 576 67 584
+rect 33 526 67 542
+rect 33 88 67 104
+rect 0 54 33 56
+rect 67 54 100 56
+rect 0 17 100 54
+rect 0 -17 33 17
+rect 67 -17 100 17
+rect 0 -56 100 -17
+<< viali >>
+rect 33 623 67 657
+rect 33 -17 67 17
+<< metal1 >>
+rect 0 657 100 696
+rect 0 623 33 657
+rect 67 623 100 657
+rect 0 584 100 623
+rect 0 17 100 56
+rect 0 -17 33 17
+rect 67 -17 100 17
+rect 0 -56 100 -17
+<< labels >>
+rlabel metal1 0 584 100 696 0 VPWR
+port 1 nsew power bidirectional
+rlabel metal1 0 -56 100 56 0 VGND
+port 2 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 100 640
+<< end >>

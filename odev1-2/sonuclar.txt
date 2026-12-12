@@ -1,0 +1,68 @@
+Error opening osdi lib "/foss/pdks/sky130A/libs.tech/ngspice/osdi/psp103.osdi": No such file or directory!
+Error: Library /foss/pdks/sky130A/libs.tech/ngspice/osdi/psp103.osdi couldn't be loaded!
+Error opening osdi lib "/foss/pdks/sky130A/libs.tech/ngspice/osdi/psp103_nqs.osdi": No such file or directory!
+Error: Library /foss/pdks/sky130A/libs.tech/ngspice/osdi/psp103_nqs.osdi couldn't be loaded!
+Error opening osdi lib "/foss/pdks/sky130A/libs.tech/ngspice/osdi/r3_cmc.osdi": No such file or directory!
+Error: Library /foss/pdks/sky130A/libs.tech/ngspice/osdi/r3_cmc.osdi couldn't be loaded!
+Error opening osdi lib "/foss/pdks/sky130A/libs.tech/ngspice/osdi/mosvar.osdi": No such file or directory!
+Error: Library /foss/pdks/sky130A/libs.tech/ngspice/osdi/mosvar.osdi couldn't be loaded!
+Error opening osdi lib "/foss/pdks/sky130A/libs.tech/ngspice/osdi/cap_cmomi.osdi": No such file or directory!
+Error: Library /foss/pdks/sky130A/libs.tech/ngspice/osdi/cap_cmomi.osdi couldn't be loaded!
+Error opening osdi lib "/foss/pdks/sky130A/libs.tech/ngspice/osdi/cap_cmomf.osdi": No such file or directory!
+Error: Library /foss/pdks/sky130A/libs.tech/ngspice/osdi/cap_cmomf.osdi couldn't be loaded!
+Warning: OSDI libs have not been loaded successfully.
+    Any of the following steps may fail, if Verilog A models are involved!.
+
+
+Note: No compatibility mode selected!
+
+
+Circuit: * inv_tb.spice : post-layout testbench for mylib__inv_1
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00 Reference value :  1.53800e+00
+No. of Data Rows : 1801
+vm                  =  8.56326e-01
+vil                 =  7.30623e-01
+
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+vih                 =  9.62105e-01
+voh                 =  1.80000e+00 at=  0.00000e+00
+vol                 =  8.85203e-08 at=  1.80000e+00
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+in                                           0
+out                                        1.8
+o1                                 8.85203e-08
+o2                                 8.85203e-08
+o3                                 8.85203e-08
+o4                                 8.85203e-08
+vin#branch                                   0
+vdd#branch                        -3.58357e-10
+
+ Reference value :  1.08550e-09 Reference value :  2.59450e-09 Reference value :  4.03750e-09 Reference value :  5.49250e-09 Reference value :  7.01050e-09 Reference value :  8.52950e-09
+No. of Data Rows : 10038
+tphl                =  4.37113e-11 targ=  1.06871e-09 trig=  1.02500e-09
+tplh                =  6.41581e-11 targ=  3.13916e-09 trig=  3.07500e-09
+trise               =  1.14057e-10 targ=  3.21427e-09 trig=  3.10022e-09
+
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+tfall               =  6.31660e-11 targ=  1.10752e-09 trig=  1.04436e-09
+iavg                =  -8.93955e-06 from=  1.00000e-09 to=  9.00010e-09
+qin                 =  -4.75487e-15 from=  9.00000e-10 to=  3.00000e-09
+cin = 2.641595e-15
+Note: Simulation executed from .control section 

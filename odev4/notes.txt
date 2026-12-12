@@ -1,0 +1,943 @@
+============================================================
+ NOTLAR : mylib__inv_1 ve mylib__tap_1
+ SKY130A / Magic / netgen / ngspice / IIC-OSIC-TOOLS
+ Calisma klasoru: /foss/designs/hw1/layout
+============================================================
+
+############################################################
+#                        ODEV 1                            #
+#           Cizim + DRC (T1, T2, T3)                       #
+############################################################
+
+------------------------------------------------------------
+0. KUTUPHANE PARAMETRELERI
+------------------------------------------------------------
+Hucre yuksekligi : 3.20 um (8 track x 0.40)
+Site genisligi   : 0.50 um
+Track ofsetleri  : x = 0.25 , y = 0.20
+Dikey track'ler  : x = 0.25, 0.75, 1.25 (inverter) / x = 0.25 (tap)
+Ray genisligi    : 0.56 um, kenara ortali (yarisi icerde yarisi disarda)
+N-well alt kenar : y = 1.45
+N-well tasmasi   : 0.19 um (sol ve sag)
+Transistorler    : NMOS W=0.70, PMOS W=1.20, L=0.15
+
+Kenar kurali: aralik kurali s olan katman, hucre kenarindan
+en az s/2 icerde durur (difuzyon: 0.27/2 = 0.135).
+
+------------------------------------------------------------
+1. INVERTER (mylib__inv_1) - ILK CIZIM (dokumandaki degerler)
+------------------------------------------------------------
+FIXED_BBOX : (0,0)-(1.50,3.20)
+   Magic konsolunda micron girildi (units microns acik),
+   dosyada ic birim: "string FIXED_BBOX 0 0 300 640"
+
+Katman  Sol-alt          Sag-ust          Hesap / kural
+nwell   (-0.19, 1.45)    (1.69, 3.20)     tasma 0.19: (0.84-0.50)/2=0.17 + pay (nwell.1)
+pwell   (0, 0)           (1.50, 1.45)     VNB etiketi icin
+ndiff   (0.38, 0.40)     (1.12, 1.10)     0.675-0.065-0.17-0.06=0.38 ; ust 1.45-0.34=1.11 -> 1.10
+pdiff   (0.38, 1.68)     (1.12, 2.88)     alt: max(1.45+0.18, 1.47+0.19)=1.66 -> 1.68
+poly    (0.675, 0.27)    (0.825, 3.01)    gate L=0.15, endcap 0.13 (poly.8)
+poly    (0.42, 1.22)     (0.825, 1.55)    pc pedi: 0.05 sol, 0.08 alt/ust (licon.8)
+
+Raylar (locali + metal1):
+VGND    (0, -0.28)       (1.50, 0.28)
+VPWR    (0, 2.92)        (1.50, 3.48)
+
+li1 telleri:
+NMOS source  (0.44, 0)     (0.61, 1.10)
+PMOS source  (0.44, 1.68)  (0.61, 3.20)
+Cikis Y      (0.89, 0.48)  (1.06, 2.70)   alt >= 0.28+0.17=0.45 ; ust <= 2.92-0.17=2.75
+Y pedi       (0.89, 1.31)  (1.33, 1.49)   track noktasi (1.25, 1.40)
+A pedi       (0.17, 1.30)  (0.72, 1.47)   track noktasi (0.25, 1.40) ; sag 0.89-0.17=0.72
+
+Kontaklar:
+ndc source   (0.44, 0.48)  (0.61, 1.02)
+ndc drain    (0.89, 0.56)  (1.06, 1.02)
+pdc source   (0.44, 1.76)  (0.61, 2.80)
+pdc drain    (0.89, 1.76)  (1.06, 2.62)
+pc gate      (0.47, 1.30)  (0.64, 1.47)   alt >= 1.10+0.19=1.29 -> 1.30 (licon.14)
+                                          sag = 0.72-0.08=0.64 (li.5)
+
+mcon (merkez x=0.25/0.75/1.25 , y=0 ve 3.20):
+(0.165,-0.085)-(0.335,0.085)  (0.665,-0.085)-(0.835,0.085)  (1.165,-0.085)-(1.335,0.085)
+(0.165,3.115)-(0.335,3.285)   (0.665,3.115)-(0.835,3.285)   (1.165,3.115)-(1.335,3.285)
+
+Pinler:
+A    (0.17,1.30)-(0.72,1.47)   locali  1 input  signal
+Y    (0.89,1.31)-(1.33,1.49)   locali  2 output signal
+VPWR (0,2.92)-(1.50,3.48)      metal1  3 inout  power
+VGND (0,-0.28)-(1.50,0.28)     metal1  4 inout  ground
+VPB  (0.10,2.00)-(0.30,2.20)   nwell   5 inout  power
+VNB  (0.10,0.80)-(0.30,1.00)   pwell   6 inout  ground
+
+------------------------------------------------------------
+2. "YOUR TURN" SORULARININ CEVAPLARI
+------------------------------------------------------------
+Step 3 (NMOS difuzyonu):
+  sol  = 0.675 - 0.065 - 0.17 - 0.06 = 0.38
+  sag  = 0.825 + 0.065 + 0.17 + 0.06 = 1.12
+  ust  <= 1.45 - 0.34 = 1.11 -> 1.10 ; alt = 1.10 - 0.70 = 0.40
+  kontrol: 0.675 - 0.38 = 0.295 >= 0.25 (poly.7) ; kenara 0.38 >= 0.135
+
+Step 5 (PMOS ust kenar): 1.68 + 1.20 = 2.88
+
+Step 8:
+  1) VGND rayi 0.28'de bitiyor, li1 araligi 0.17 -> cikis teli alti >= 0.45. 0.48 OK.
+  2) A pedi 0.72'de bitiyor, cikis teli 0.89'da basliyor -> 0.17. OK ama tam sinirda.
+
+Step 9 (drain kontagi neden 0.56'dan basliyor?):
+  Cikis teli rayla kisa devre olmasin diye 0.48'de bitiyor.
+  li1 kontagi 0.08 asmali (li.5) -> kontak en erken 0.48 + 0.08 = 0.56.
+  Ayni mantik: PMOS drain kontagi ustu 2.70 - 0.08 = 2.62.
+  Source telleri raya kadar uzandigi icin bu kisit yok.
+
+Step 10 (mcon):
+  3 site'lik hucrede 3 dikey track: x = 0.25, 0.75, 1.25
+  iki mcon arasi: 0.50 - 0.17 = 0.33 >= 0.19 (ct.2) OK
+
+------------------------------------------------------------
+3. T1 - ILK DRC (inverter, pdiff alti 1.68), drc(full)
+------------------------------------------------------------
+Total DRC errors found: 3
+drc why:
+  poly contact spacing to P-diffusion < 0.235 (licon.9 + psdm.5a)
+  N-diff distance to P-tap must be < 15.0um (LU.2)
+  P-diff distance to N-tap must be < 15.0um (LU.3)
+  All nwells must contain metal-connected N+ taps (nwell.4)
+
+LU.2 / LU.3 / nwell.4 -> beklenen: hucrede tap yok, tap hucresi saglayacak.
+licon.9 + psdm.5a     -> GERCEK HATA.
+
+------------------------------------------------------------
+4. HATA AYIKLAMA (A-H)
+------------------------------------------------------------
+A. Mesaj:
+   1) Poly kontagi (pc) ile P-difuzyon (pdiff) cok yakin.
+   2) Gereken mesafe 0.235.
+   3) "+" iki kuralin toplandigi anlamina geliyor: licon.9 + psdm.5a.
+
+B. Yer: gate kontagi (0.47,1.30)-(0.64,1.47) ve PMOS difuzyonu (alt kenar 1.68).
+
+C. Olcum: pc ustu 1.47, pdiff alti 1.68 -> mesafe 0.21. Eksik: 0.025.
+
+D. Neden:
+   Magic GDS yazarken her pdiff'in etrafina otomatik p+ implant (psdm) ekler.
+   Ekranda gorunmez ama kurallari gecerli.
+   psdm.5a : psdm, pdiff'ten 0.125 tasar
+   licon.9 : poly licon, psdm'den en az 0.11 uzak olmali
+   Toplam  : 0.125 + 0.11 = 0.235
+   Ilk hesapta sadece licon.14 (0.19) kullanilmisti -> implant unutuldu.
+
+E. Secenekler:
+   1) Gate kontagini asagi indirmek : NOT GOOD. NMOS ustu 1.10 + 0.19 = 1.29,
+      kontak zaten 1.30'da, yer yok.
+   2) PMOS'u daraltmak (W kucuk)    : NOT GOOD. Devrenin elektriksel davranisi
+      (hiz, VM) bilerek secilmisti, degisir.
+   3) PMOS'u yukari kaydirmak, W=1.20 : POSSIBLE. Secilen cozum.
+
+F. Calisma tablosu:
+   Sekil                    Eski   Yeni   Kontrol
+   pdiff alt                1.68   1.72   >= 1.47 + 0.235 = 1.705, pay ile 1.72
+   pdiff ust                2.88   2.92   1.72 + 1.20 (W sabit)
+   poly gate ust            3.01   3.05   2.92 + 0.13 ; 3.20 - 3.05 = 0.15 >= 0.105
+   PMOS kontaklari alt      1.76   1.80   1.72 + 0.08
+   PMOS source kontak ust   2.80   2.84   2.92 - 0.08
+   PMOS drain kontak ust    2.62   2.62   degismez: cikis teli 2.70'te bitiyor
+                                          (VPWR rayindan 0.17 uzak kalmali),
+                                          2.70 - 0.08 = 2.62
+   PMOS source li1 alt      1.68   1.72   1.80 - 0.08 (li.5)
+   n-well ust sarma         0.32   0.28   3.20 - 2.92 = 0.28 >= 0.18
+
+G. Uygulama: hucre temizlendi (erase * / erase labels, FIXED_BBOX korundu),
+   duzeltilmis komutlar tek seferde calistirildi.
+
+H. T1 - SON DRC (inverter, duzeltilmis), drc(full):
+   Total DRC errors found: 3
+   N-diff distance to P-tap must be < 15.0um (LU.2)
+   P-diff distance to N-tap must be < 15.0um (LU.3)
+   All nwells must contain metal-connected N+ taps (nwell.4)
+   -> poly contact hatasi gitti. OK.
+
+------------------------------------------------------------
+5. YANSITMA (REFLECTION)
+------------------------------------------------------------
+1) NMOS tarafinda neden ayni hata yok?
+   Hata kurali p+ implant'a (psdm) ozel. NMOS tarafinda pc ile ndiff arasi
+   1.30 - 1.10 = 0.20 >= 0.19 (licon.14) ve n+ implant icin poly kontagina
+   boyle ek bir aralik kurali yok.
+
+2) Ekranda gorunmeyen kurallar:
+   Magic bazi katmanlari (psdm, nsdm gibi implantlar) kendisi uretir.
+   Bunlar ekranda yok ama DRC kurallari onlara gore calisiyor.
+   Sadece gordugum sekillere bakarak hesap yapmak yetmiyor.
+
+3) Once elle hesap, sonra DRC:
+   Elle hesap her sayinin nereden geldigini anlamami sagladi; hata cikinca
+   hangi sekli ve neyi tasimam gerektigini hemen bulabildim.
+   DRC ise unuttugum kurali yakaladi. Ikisi birlikte guvenilir.
+
+------------------------------------------------------------
+6. INVERTER - SON HALI (duzeltilmis koordinatlar)
+------------------------------------------------------------
+pdiff        (0.38, 1.72)  (1.12, 2.92)
+poly gate    (0.675, 0.27) (0.825, 3.05)
+PMOS src li1 (0.44, 1.72)  (0.61, 3.20)
+pdc source   (0.44, 1.80)  (0.61, 2.84)
+pdc drain    (0.89, 1.80)  (1.06, 2.62)
+(digerleri bolum 1 ile ayni)
+
+------------------------------------------------------------
+7. TAP HUCRESI (mylib__tap_1)
+------------------------------------------------------------
+FIXED_BBOX : (0,0)-(0.50,3.20)  dosyada "0 0 100 640"
+
+nwell   (-0.19, 1.45)  (0.69, 3.20)   genislik 0.88 >= 0.84 (nwell.1)
+pwell   (0, 0)         (0.50, 1.45)
+nsd     (0.14, 2.58)   (0.36, 3.00)   kenar kurali 0.135 -> 0.14
+psd     (0.14, 0.14)   (0.36, 0.56)
+VGND    (0, -0.28)     (0.50, 0.28)   locali + metal1
+VPWR    (0, 2.92)      (0.50, 3.48)   locali + metal1
+li1     (0.165, 2.63)  (0.335, 3.20)  n-tap teli
+li1     (0.165, 0)     (0.335, 0.52)  p-tap teli
+nsc     (0.165, 2.71)  (0.335, 2.88)
+psc     (0.165, 0.27)  (0.335, 0.44)
+mcon    (0.165,-0.085)-(0.335,0.085)  ve  (0.165,3.115)-(0.335,3.285)
+Pinler: VPWR (metal1, 1, inout, power) / VGND (metal1, 2, inout, ground)
+
+Tap "your turn" cevaplari:
+  n-well'in n-tap'i sarmasi: sol 0.33, sag 0.33, ust 0.20, alt 1.13 -> hepsi >= 0.18
+  ters cevrilmis komsu p-tap ile mesafe: 0.14 + 0.14 = 0.28 >= 0.27
+  tek dikey track: x = 0.25
+  n-tap li1, kontagin altinda 2.71 - 2.63 = 0.08 uzaniyor -> li.5
+
+T1 - tap, drc(full): Total DRC errors found: 0  OK
+
+------------------------------------------------------------
+8. T2 - KUCUK CIP SIRASI (test_ctx)
+------------------------------------------------------------
+getcell mylib__inv_1   child 0 0 parent 0um    0um
+getcell mylib__tap_1   child 0 0 parent 1.50um 0um
+getcell mylib__inv_1   child 0 0 parent 2.00um 0um
+getcell mylib__inv_1 h child 0 0 parent 5.00um 0um   (3.50 - 5.00 arasi)
+getcell mylib__inv_1 v child 0 0 parent 0um    0um   (asagi uzanir, -3.20)
+getcell mylib__tap_1 v child 0 0 parent 1.50um 0um
+getcell mylib__inv_1 v child 0 0 parent 2.00um 0um
+-> VGND rayi iki sira tarafindan paylasiliyor.
+
+flatten test_ctx_flat
+cellname list children test_ctx_flat : bos  OK
+
+Konum kontrolleri (select area + what):
+  (1.70, 2.75)  : nwell + nsubdiffcont  -> ust sira tap kontagi (1.665-1.835)
+  (1.70,-2.85)  : nwell + nsubdiffcont  -> alt sira tap kontagi (y -2.88 ... -2.71)
+  (4.20, 0.60)  : pwell + nmos          -> aynali inverter gate'i
+                  x = 5.00-0.825 = 4.175 ... 5.00-0.675 = 4.325
+
+DRC drc(full), box -1 -4 6 4:
+  Total DRC errors found: 0
+  drc why: No errors found.
+  -> LU.2, LU.3, nwell.4 tap hucresi sayesinde kayboldu. OK
+
+------------------------------------------------------------
+9. T3 - IKINCI KONTROL (sak-drc.sh)
+------------------------------------------------------------
+gds write test_ctx_flat
+sak-drc.sh test_ctx_flat.gds    -> "Magic DRC is clean!
+                                    CONGRATULATIONS! No DRC errors in
+                                    <test_ctx_flat> found!"
+sak-drc.sh -k test_ctx_flat.gds -> KLayout: CLEAN (hata yok)
+Not: bu surumde -h secenegi yok. Secenekler script icinden okundu:
+     -m Magic (varsayilan), -k KLayout, -b ikisi birden.
+
+------------------------------------------------------------
+10. ODEV 1 - PRATIK NOTLAR
+------------------------------------------------------------
+- "what" kutunun altini degil SECIMI gosterir. Once "select area" gerekli.
+- "cellname list children" isim verilmezse secili hucreye bakabiliyor;
+  hucre adini acikca yazmak gerekiyor.
+- FIXED_BBOX "units microns" acikken micron ile girilmeli; dosyada ic
+  birime (x200) cevriliyor. grep FIXED_BBOX *.mag ile kontrol ettim.
+- "drc catchup" yazilmazsa sayim eski/eksik olabilir.
+
+------------------------------------------------------------
+11. ODEV 1 - OZET
+------------------------------------------------------------
+T1  mylib__inv_1 alone   : sadece LU.2, LU.3, nwell.4   OK
+T1  mylib__tap_1 alone   : 0 hata                       OK
+T2  test_ctx_flat        : 0 hata                       OK
+T3  sak-drc.sh (Magic)   : CLEAN                        OK
+T3  sak-drc.sh -k (KLayout): CLEAN                OK
+
+
+############################################################
+#                        ODEV 2                            #
+#     Extraction, LVS, PEX, Simulasyon (T4 - T7)           #
+############################################################
+
+------------------------------------------------------------
+12. T4 - EXTRACTION
+------------------------------------------------------------
+Magic: load mylib__inv_1 / extract all / ext2spice
+
+Cikti (mylib__inv_1.spice):
+X0 Y A VGND VNB sky130_fd_pr__nfet_01v8 ad=0.2065 pd=1.99 as=0.2065 ps=1.99 w=0.7 l=0.15
+X1 Y A VPWR VPB sky130_fd_pr__pfet_01v8 ad=0.354  pd=2.99 as=0.354  ps=2.99 w=1.2 l=0.15
+
+Bes kontrol:
+1) Pin sirasi: A Y VPWR VGND VPB VNB (port 1-6). .mag dosyasinda
+   "grep port" ile 6 port dogrulandi:
+     port 1 signal input / port 2 signal output / port 3 power /
+     port 4 ground / port 5 power / port 6 ground
+2) Tam 2 transistor: 1 nfet, 1 pfet
+3) W/L: nfet 0.7/0.15, pfet 1.2/0.15 -> tasarimla ayni
+4) Iki gate de A'da, iki drain de Y'de
+5) Body: nfet VNB, pfet VPB (VSUBS yok, a_xxx# isimli net yok)
+
+ad / pd nereden geliyor (kendi koordinatlarimdan):
+  Gate'i asan difuzyon: 0.675 - 0.38 = 0.295
+  NMOS: ad = 0.7 x 0.295 = 0.2065 ; pd = 2x0.295 + 2x0.7 = 1.99
+  PMOS: ad = 1.2 x 0.295 = 0.354  ; pd = 2x0.295 + 2x1.2 = 2.99
+
+Not: duz "ext2spice" .subckt/.ends satirlarini yazmadi.
+     "ext2spice lvs" ile yazildi (bu surumde boyle).
+
+------------------------------------------------------------
+13. T5 - LVS (netgen 1.5.323)
+------------------------------------------------------------
+Referans (mylib__inv_1_sch.spice):
+  .subckt mylib__inv_1 A Y VPWR VGND VPB VNB
+  XM1 Y A VGND VNB sky130_fd_pr__nfet_01v8 W=0.7 L=0.15
+  XM2 Y A VPWR VPB sky130_fd_pr__pfet_01v8 W=1.2 L=0.15
+  .ends
+  Body'ler VNB/VPB: hucrede tap yok, kuyu ve taban ayri netler.
+  Model kutuphanesi yok: netgen simulasyon yapmaz, kara kutu olarak karsilastirir.
+
+Layout netlist: ext2spice lvs / ext2spice -o mylib__inv_1_lvs.spice
+
+INVERTER sonucu (mylib__inv_1_lvs.log):
+  Circuit 1 contains 2 devices, Circuit 2 contains 2 devices.
+  Circuit 1 contains 6 nets,    Circuit 2 contains 6 nets.
+  Final result: Circuits match uniquely.
+  Cell pin lists are equivalent.
+  6 net = 6 pin (A, Y, VPWR, VGND, VPB, VNB), fazladan/gizli net yok.
+
+Normal uyarilar:
+  "Call to undefined subcircuit ... placeholder" -> model yok, kara kutu
+  "Model ... pin 1 == 3"   -> drain/source yer degistirebilir (simetrik)
+  "No property ... found"  -> sadece W ve L karsilastiriliyor
+
+W=1.3 DENEYI (mylib__inv_1_lvs_W13.log):
+  Referansta PMOS W=1.2 -> 1.3 yapildi.
+  Final result: Circuits match uniquely.
+  Property errors were found.
+  pfet: w circuit1: 1.2  circuit2: 1.3  (delta=8%, cutoff=1%)
+  -> Topoloji ayni ama boyut farkli: LVS GECMEZ.
+     LVS sadece baglantilari degil boyutlari da kontrol ediyor.
+  W=1.2'ye geri alininca: Circuits match uniquely.
+
+TAP sonucu (mylib__tap_1_lvs.log):
+  Referans: .subckt mylib__tap_1 VPWR VGND / .ends
+  Her iki tarafta: 0 device, 0 nets, 2 disconnected pins
+  Cell pin lists are equivalent.
+  Final result: "cell mylib__tap_1_sch.spice has no elements and/or
+  nodes. Not checked."
+  -> netgen 1.5.323 transistorsuz hucreyi tam karsilastirmiyor.
+     Yine de kanitlanan: iki pin de var ve VPWR/VGND AYRI
+     (kisa devre olsaydi netlist'te tek pin kalirdi).
+
+Yaptigim hata ve ders:
+  Tap acikken "ext2spice -o mylib__inv_1_lvs.spice" yazdim, dosyalar
+  karisti. Dosyanin ilk satiri ("created from xxx.ext") hangi hucreden
+  geldigini gosteriyor; mv ile isimleri duzelttim.
+  Kural: load edilen hucre = -o dosya adinin basi.
+
+------------------------------------------------------------
+14. T6 - PEX
+------------------------------------------------------------
+Magic:
+  load mylib__inv_1 / extract all / ext2sim labels on / ext2sim
+  box -0.5um -0.5um 2.0um 3.7um / extresist
+  ext2spice lvs / ext2spice cthresh 0 / ext2spice extresist on
+  ext2spice -o mylib__inv_1_pex.spice
+
+extresist: Total Nets: 6, Nets extracted: 0
+  -> dirençler ihmal edilecek kadar kucuk (en uzun tel ~2.2 um).
+
+Karsilastirma:
+  .subckt satiri LVS ile ayni: mylib__inv_1 A Y VPWR VGND VPB VNB
+  C satiri: 14
+  R satiri: 0 (inverter icin normal)
+
+En buyuk kapasitorler:
+  C13 VPB-VNB  0.395 fF  n-well / p-taban PN jonksiyonu
+  C10 VGND-VNB 0.373 fF  VGND rayi + NMOS source, taban uzerinde
+  C12 VPWR-VNB 0.272 fF  VPWR rayinin hucre disi yarisi taban uzerinde
+  C11 Y-VNB    0.160 fF  cikis teli + NMOS drain
+  C8  A-Y      0.032 fF  giris-cikis arasi (Miller etkisine katki)
+Y uzerindeki toplam parazitik: C0+C7+C8+C9+C11 = ~0.32 fF
+
+Karsilastigim sorunlar:
+  - extresist ilk denemede "Cannot open file test_ctx_flat.ext":
+    hafizada eski hucre vardi; Magic'i kapatip temiz actim.
+  - Sonra "Couldn't find def corresponding to box": extresist kutuya
+    bakarak hucreyi buluyor; box ile hucreyi kapsayinca calisti.
+
+------------------------------------------------------------
+15. T7 - TESTBENCH (inv_tb.spice)
+------------------------------------------------------------
+.lib .../sky130.lib.spice tt   -> tipik kose modelleri
+.include mylib__inv_1_pex.spice -> PEX netlist (post-layout)
+Vdd = 1.8 V
+Vin = PULSE(0 1.8 1n 50p 50p 2n 4n) -> 250 MHz kare dalga
+Xdut in out vdd 0 vdd 0 mylib__inv_1
+   pin sirasi A Y VPWR VGND VPB VNB ; VPB=vdd, VNB=0 (tap hucresinin isi)
+FO4: 4 inverter girisi out'a bagli
+DC: dc Vin 0 1.8 1m -> VM, VIL, VIH, VOH, VOL
+TRAN: tran 1p 10n -> tphl, tplh, trise, tfall, iavg, qin
+cin = |qin| / 1.8
+
+Calistirma: ngspice inv_tb.spice (grafikler)
+            ngspice -b inv_tb.spice > sonuclar.txt 2>&1 (sayilar)
+
+Not: uzun dosyayi terminale heredoc ile yapistirinca satirlar karisti;
+     dosyayi indirip cp ile koydum.
+
+Grafik gozlemleri:
+  DC: cikis 1.8 V -> 0 V, dik gecis; v(in)=v(out) kesisimi ~0.86 V.
+  Transient: cikis girisin tersi, biraz gecikmeli.
+  Kenarlarda kucuk sivri uclar (1.8 V ustu / 0 V alti): hizli giris
+  kenari gate-drain kapasitansi (Miller, C8 A-Y) uzerinden cikisa
+  aniden kuplajlaniyor.
+
+------------------------------------------------------------
+16. T7 - HAM SONUCLAR (ngspice)
+------------------------------------------------------------
+vm    =  8.56326e-01
+vil   =  7.30623e-01
+vih   =  9.62105e-01
+voh   =  1.80000e+00 at= 0
+vol   =  8.85203e-08 at= 1.8
+tphl  =  4.37113e-11
+tplh  =  6.41581e-11
+trise =  1.14057e-10
+tfall =  6.31660e-11
+iavg  = -8.93955e-06
+qin   = -4.75487e-15
+cin   =  2.641595e-15
+
+------------------------------------------------------------
+17. T7 - HESAPLAR
+------------------------------------------------------------
+1) NML = VIL - VOL = 0.731 - 0     = 0.731 V
+   NMH = VOH - VIH = 1.800 - 0.962 = 0.838 V
+2) tp  = (tphl + tplh)/2 = (43.7 + 64.2)/2 = 53.9 ps
+3) P   = |Iavg| x VDD = 8.94 uA x 1.8 V = 16.09 uW
+4) E   = P x T = 16.09 uW x 4 ns = 64.4 fJ
+5) C   = E / VDD^2 = 64.4 fJ / 3.24 V^2 = 19.9 fF
+
+------------------------------------------------------------
+18. T7 - SONUC TABLOSU (tt, 27 C, 1.8 V, FO4)
+------------------------------------------------------------
+Parametre                    Benim deger       Referans      Fark
+VM                           0.856 V           0.856 V       ~0
+VIL / VIH                    0.731 / 0.962 V   0.731/0.962   ~0
+VOH / VOL                    1.80 V / ~0 V     1.80 / ~0     ~0
+NML / NMH                    0.731 / 0.838 V   0.73 / 0.84   ~0
+tphl / tplh                  43.7 / 64.2 ps    43.8 / 64.3   %0.2
+ortalama tp                  53.9 ps           ~54 ps        ~0
+tfall / trise                63.2 / 114.1 ps   63.3 / 114.4  %0.3
+ort. guc (5 inv, 250 MHz)    16.09 uW          ~16.2 uW      %0.6
+periyot basina enerji        64.4 fJ           ~65 fJ        %1
+Cin                          2.64 fF           ~2.65 fF      %0.2
+
+Tum farklar %1'in altinda.
+
+------------------------------------------------------------
+19. T7 - SORULAR 1-5
+------------------------------------------------------------
+Soru 1: VM < 0.9 V ne anlatiyor?
+  VM = 0.856 V, sola kaymis. Cikisi asagi ceken NMOS, yukari ceken
+  PMOS'tan daha guclu. PMOS 1.2/0.7 = 1.7 kat genis, ama SKY130'da
+  delikler elektronlardan yaklasik 2-3 kat yavas; 1.7 kat yetmiyor,
+  PMOS hala biraz zayif.
+
+Soru 2: tplh > tphl, trise ~ 1.8 x tfall neden?
+  Cikisi yukari PMOS cekiyor; tplh ve trise yukselen kenari olcuyor.
+  PMOS zayif oldugu icin yuku daha yavas sarj ediyor.
+  Soru 1 ile ayni sebep: PMOS zayif -> VM sola kayar VE yukselen
+  kenar yavaslar.
+
+Soru 3: VM tam 0.9 V yapilabilir mi?
+  - Daha genis PMOS: W'nin ~2-2.5 um olmasi gerekirdi. Hucre yuksekligi
+    3.20 um sabit ve PMOS 1.72-2.92 arasini zaten dolduruyor. Ya hucre
+    uzamali (kutuphane kurali bozulur) ya da PMOS iki parmaga bolunmeli
+    (hucre genisler). Bedeli: daha cok alan ve daha buyuk Cin
+    (bu inverteri suren onceki kapi yavaslar).
+  - Daha dar NMOS: gecikmeler dengelenir ama dusen kenar yavaslayarak;
+    ortalama gecikme iyilesmez. NMOS zaten kucuk.
+  - Sonuc: gercek kutuphaneler de bu kucuk dengesizligi kabul eder.
+
+Soru 4: Cin ~ 2.64 fF makul mu?
+  Gate alani = (0.70 + 1.20) x 0.15 = 0.285 um^2
+  SKY130 1.8V gate oksidi ~4 nm -> Cox ~ 8 fF/um^2 (yaklasik,
+  PDK dokumanindan teyit edilecek)
+  C_gate ~ 0.285 x 8 ~ 2.3 fF
+  Olculen 2.64 fF biraz buyuk cunku:
+  - gate'in source/drain ustune tasan kisminin overlap kapasitansi,
+  - anahtarlama sirasinda Miller etkisi (cikis ters yonde hareket
+    ettigi icin gate-drain kapasitansi etkin olarak buyur),
+  - A telinin parazitikleri (PEX: C1, C3, C5, C8 ~ 0.17 fF).
+
+Soru 5: ~20 fF toplam anahtarlanan kapasitans nereden?
+  - 4 yuk inverterinin girisleri: 4 x 2.64       ~ 10.6 fF
+  - DUT'un cikis dugumu (drain jonksiyonlari + ~0.32 fF tel) ~ 1-2 fF
+  - 4 yuk inverterinin kendi cikislari (o1-o4) da anahtarlaniyor,
+    her birinin drain jonksiyonu + parazitikleri    ~ 4-6 fF
+  - Kisa devre akimi: gecis aninda NMOS ve PMOS kisa sure birlikte
+    acik; bu enerji de hesaba "kapasitans" gibi giriyor.
+  Yaklasik yarisi yuk inverterlerinin girisleri, gerisi drain
+  kapasitanslari, teller ve kisa devre akimi.
+
+------------------------------------------------------------
+20. ODEV 2 - OZET
+------------------------------------------------------------
+T4  Extraction : 2 transistor, dogru W/L, 6 pin dogru sirada    OK
+T5  LVS inv    : Circuits match uniquely                        OK
+T5  LVS tap    : pin listeleri esit, VPWR/VGND ayri             OK
+                 (netgen 1.5.323 bos hucreyi "Not checked" diyor)
+T6  PEX        : ayni .subckt satiri, 14 C, 0 R                 OK
+T7  Simulasyon : cikis tersleniyor, tablo dolu, fark < %1       OK
+
+Teslim dosyalari:
+  mylib__inv_1_sch.spice, mylib__tap_1_sch.spice
+  mylib__inv_1_lvs.log, mylib__tap_1_lvs.log (+ mylib__inv_1_lvs_W13.log)
+  mylib__inv_1_pex.spice
+  inv_tb.spice (+ sonuclar.txt)
+  notes.txt
+
+
+############################################################
+#                        ODEV 3                            #
+#        NAND2 ve NOR2: cizim, DRC, LVS, PEX, simulasyon   #
+############################################################
+
+------------------------------------------------------------
+21. NAND2 (mylib__nand2_1) - HESAPLAR
+------------------------------------------------------------
+FIXED_BBOX : (0,0)-(2.00,3.20), 4 site, dosyada "0 0 400 640"
+Dikey yapi inverter ile ayni (ndiff 0.40-1.10, pdiff 1.72-2.92,
+poly 0.27-3.05, gate kontak satiri 1.30-1.47, raylar, sol kolon 0.44-0.61).
+
+Adim 1 - Gate'ler (track x = 0.25 + k*0.50):
+  A: site 2, x=0.75 -> 0.675 - 0.825
+  B: site 3, x=1.25 -> 1.175 - 1.325
+  poly y: 0.27 - 3.05 (endcap 0.13, inverter ile ayni)
+
+Adim 2 - Orta kontak kolonu:
+  bosluk = 1.175 - 0.825 = 0.35
+  gereken = 0.055 + 0.17 + 0.055 = 0.28 <= 0.35 -> sigiyor
+  orta x = 1.00 -> kontak 0.915 - 1.085 (her iki gate'e 0.09)
+
+Adim 3 - Giris pedleri (poly kontak y 1.30-1.47, inverter ile ayni):
+  A pc 0.665-0.835 ; poly pedi (0.615,1.22)-(0.885,1.55)
+  B pc 1.165-1.335 ; poly pedi (1.115,1.22)-(1.385,1.55)
+     (0.05 yanlarda, 0.08 alt/ust)
+  li1 pedi kontagi sol/sag 0.08 asar:
+  A li1 (0.585,1.30)-(0.915,1.49)
+  B li1 (1.085,1.30)-(1.415,1.49)
+  li1 ust 1.49: pin satiri (y=1.40) mcon 1.315-1.485'i kapsamak icin
+  A-B li1 ped arasi = 1.085 - 0.915 = 0.17 >= 0.17 OK (tam sinirda)
+  poly pedleri arasi = 1.115 - 0.885 = 0.23 >= 0.21 OK
+  pc - pdiff = 1.72 - 1.47 = 0.25 >= 0.235 OK ; pc - ndiff = 0.20 >= 0.19 OK
+
+Adim 4 - Sag kolon ve hucre genisligi:
+  Y teli sol = B ped sag 1.415 + 0.17 = 1.585 ; sag = 1.755
+  difuzyon sag = 1.755 + 0.06 = 1.815
+  kenara 2.00 - 1.815 = 0.185 >= 0.135 OK
+  3 site ile: 1.50 - 1.815 = -0.315 -> difuzyon hucre disina tasar, SIGMIYOR
+  Y pin pedi: track x=1.75 mcon 1.665-1.835 -> ped (1.585,1.30)-(1.84,1.49)
+  li1 kenara 2.00 - 1.84 = 0.16 >= 0.085 OK
+
+Adim 5 - Y teli (PMOS difuzyonunun altindan yatay):
+  yatay Y: alt 1.49 + 0.17 = 1.66 , ust 1.83 ; x 0.915 - 1.755
+  orta PMOS Y li1 (0.915,1.66)-(1.085,2.70) ; VPWR rayina 2.92-2.70 = 0.22
+  sag NMOS Y li1 (1.585,0.48)-(1.755,1.83) ; VGND rayina 0.48-0.28 = 0.20
+  sag VPWR kisaltildi: li1 alt 1.83 + 0.17 = 2.00 -> (1.585,2.00)-(1.755,3.20)
+
+Diger li1:
+  sol NMOS VGND (0.44,0)-(0.61,1.10) ; sol PMOS VPWR (0.44,1.72)-(0.61,3.20)
+  raylar VGND (0,-0.28)-(2.00,0.28), VPWR (0,2.92)-(2.00,3.48) locali+metal1
+Kuyular: nwell (-0.19,1.45)-(2.19,3.20) ; pwell (0,0)-(2.00,1.45)
+
+Kontaklar (li1 her kontagi 0.08 sarar, difuzyon 0.06):
+  ndc sol  (0.44,0.48)-(0.61,1.02)    ndc sag  (1.585,0.56)-(1.755,1.02)
+  NMOS orta (n1): kontak YOK
+  pdc sol  (0.44,1.80)-(0.61,2.84)    pdc orta (0.915,1.80)-(1.085,2.62)
+  pdc sag  (1.585,2.08)-(1.755,2.84)  (kisaltilmis)
+  pc A (0.665,1.30)-(0.835,1.47)      pc B (1.165,1.30)-(1.335,1.47)
+  mcon: x = 0.25/0.75/1.25/1.75 merkezli, y = 0 ve 3.20 (8 adet)
+
+Pinler (locali/metal1/nwell/pwell):
+  A    (0.585,1.30)-(0.915,1.49)  locali 1 input  signal
+  B    (1.085,1.30)-(1.415,1.49)  locali 2 input  signal
+  Y    (1.585,1.30)-(1.84,1.49)   locali 3 output signal
+  VPWR (0,2.92)-(2.00,3.48)       metal1 4 inout  power
+  VGND (0,-0.28)-(2.00,0.28)      metal1 5 inout  ground
+  VPB  (0.10,2.00)-(0.30,2.20)    nwell  6 inout  power
+  VNB  (0.10,0.80)-(0.30,1.00)    pwell  7 inout  ground
+
+T1 - NAND2 drc(full), box -0.5 -0.5 2.5 3.7:
+  drc why: LU.2, LU.3, nwell.4 (tap yok, beklenen) -> OK, ilk denemede
+
+------------------------------------------------------------
+22. NOR2 (mylib__nor2_1)
+------------------------------------------------------------
+NAND2 ile ayni: FIXED_BBOX, kuyular, difuzyonlar, gate'ler, poly pedleri,
+raylar, sol kolon, A/B/Y pedleri, mcon'lar, pinler.
+
+Fark: NMOS paralel (Y ortada), PMOS seri (n1 ortada, kontak yok).
+Y teli NMOS difuzyonunun ustunden yatay gecer (NAND2'nin tersi):
+  yatay Y: ust 1.30 - 0.17 = 1.13 , alt 0.96 ; x 0.915 - 1.755
+  orta NMOS Y li1 (0.915,0.48)-(1.085,1.13)
+  sag dikey Y li1 (1.585,0.96)-(1.755,2.70) ; VPWR rayina 0.22
+  Y pin pedi (1.585,1.30)-(1.84,1.49)
+  sag VGND kisaltildi: li1 ust 0.96 - 0.17 = 0.79 -> (1.585,0)-(1.755,0.79)
+
+Kontaklar:
+  ndc sol  (0.44,0.48)-(0.61,1.02)    ndc orta (0.915,0.56)-(1.085,1.02)
+  ndc sag  (1.585,0.48)-(1.755,0.71)  kisa: boy 0.23 >= 0.17 OK
+  pdc sol  (0.44,1.80)-(0.61,2.84)    pdc sag  (1.585,1.80)-(1.755,2.62)
+  PMOS orta (n1): kontak YOK
+  pc A ve B: NAND2 ile ayni
+
+T1 - NOR2 drc(full): sadece LU.2, LU.3, nwell.4 -> OK, ilk denemede
+
+------------------------------------------------------------
+23. T2 - BAGLAM TESTI (test_ctx3)
+------------------------------------------------------------
+Satir 1: tap | inv | nand2 | nor2 | nand2(h)
+getcell mylib__tap_1   child 0 0 parent 0um    0um
+getcell mylib__inv_1   child 0 0 parent 0.50um 0um
+getcell mylib__nand2_1 child 0 0 parent 2.00um 0um
+getcell mylib__nor2_1  child 0 0 parent 4.00um 0um
+getcell mylib__nand2_1 h child 0 0 parent 8.00um 0um   (6.00 - 8.00 arasi)
+Satir 2 (v): nor2 | tap | nand2
+getcell mylib__nor2_1  v child 0 0 parent 0um    0um
+getcell mylib__tap_1   v child 0 0 parent 2.00um 0um
+getcell mylib__nand2_1 v child 0 0 parent 2.50um 0um
+(Odev 1'deki test_ctx'in uzerine yazmamak icin yeni ad: test_ctx3)
+
+flatten test_ctx3_flat ; cellname list children test_ctx3_flat : bos OK
+DRC drc(full), box -1 -4 9 4:
+  Total DRC errors found: 0 , drc why: No errors found.
+  -> LU.2, LU.3, nwell.4 tap hucresi sayesinde kayboldu. OK
+
+------------------------------------------------------------
+24. T3 - IKINCI KONTROL
+------------------------------------------------------------
+gds write test_ctx3_flat
+sak-drc.sh test_ctx3_flat.gds    -> Magic DRC is clean!
+sak-drc.sh -k test_ctx3_flat.gds -> KLayout FEOL / BEOL / pin check /
+                                    zero-area DRC is clean!
+Sonuc dosyasi: t3_odev3_drc_sonuc.txt
+
+------------------------------------------------------------
+25. T4 - EXTRACTION
+------------------------------------------------------------
+load <hucre> / extract all / ext2spice lvs / ext2spice -o <hucre>_lvs.spice
+(load edilen hucre = -o dosya adinin basi)
+
+NAND2 (.subckt mylib__nand2_1 A B Y VPWR VGND VPB VNB):
+  X1 nfet A : a_165_80# - VGND    } seri: VGND - A - n1 - B - Y
+  X0 nfet B : Y - a_165_80#       }
+  X3 pfet A : Y - VPWR            } paralel
+  X2 pfet B : VPWR - Y            }
+NOR2 (.subckt mylib__nor2_1 A B Y VPWR VGND VPB VNB):
+  X1 nfet A : Y - VGND            } paralel
+  X0 nfet B : VGND - Y            }
+  X3 pfet A : a_165_344# - VPWR   } seri: VPWR - A - n1 - B - Y
+  X2 pfet B : Y - a_165_344#      }
+W/L: nfet 0.7/0.15, pfet 1.2/0.15 ; govde VNB/VPB ; pin sirasi dogru.
+n1 isimleri: a_165_80# = (0.825,0.40) NMOS orta bolge kosesi,
+             a_165_344# = (0.825,1.72) PMOS orta bolge kosesi.
+
+ad/as kendi koordinatlarimdan:
+  sol bolge 0.675-0.38 = 0.295 -> NMOS 0.2065 , PMOS 0.354
+  orta bolge 0.35 -> NMOS 0.245 , PMOS 0.42 ; iki transistore yari yariya:
+                     0.1225 ve 0.21
+  sag bolge 1.815-1.325 = 0.49 -> NMOS 0.343 , PMOS 0.588
+  -> Y'yi paylasilan orta bolgeye koymak cikis kapasitansini azaltir
+     (odevdeki "Why?" kutusu).
+
+------------------------------------------------------------
+26. T5 - LVS (netgen)
+------------------------------------------------------------
+Referanslar:
+  .subckt mylib__nand2_1 A B Y VPWR VGND VPB VNB
+  XM1 n1 A VGND VNB sky130_fd_pr__nfet_01v8 W=0.7 L=0.15
+  XM2 Y B n1 VNB sky130_fd_pr__nfet_01v8 W=0.7 L=0.15
+  XM3 Y A VPWR VPB sky130_fd_pr__pfet_01v8 W=1.2 L=0.15
+  XM4 Y B VPWR VPB sky130_fd_pr__pfet_01v8 W=1.2 L=0.15
+  .ends
+
+  .subckt mylib__nor2_1 A B Y VPWR VGND VPB VNB
+  XM1 Y A VGND VNB sky130_fd_pr__nfet_01v8 W=0.7 L=0.15
+  XM2 Y B VGND VNB sky130_fd_pr__nfet_01v8 W=0.7 L=0.15
+  XM3 n1 A VPWR VPB sky130_fd_pr__pfet_01v8 W=1.2 L=0.15
+  XM4 Y B n1 VPB sky130_fd_pr__pfet_01v8 W=1.2 L=0.15
+  .ends
+
+  Seri yiginda sira layout ile ayni yazildi:
+  NAND2 NMOS: A VGND yaninda, B Y yaninda
+  NOR2  PMOS: A VPWR yaninda, B Y yaninda
+  n1 ic dugum, pin degil.
+
+netgen -batch lvs "<hucre>_lvs.spice <hucre>" "<hucre>_sch.spice <hucre>"
+       $PDK_ROOT/$PDK/libs.tech/netgen/${PDK}_setup.tcl <hucre>_lvs.log
+NAND2: 4/4 device, 8/8 net (7 pin + n1) -> Circuits match uniquely
+NOR2 : 4/4 device, 8/8 net (7 pin + n1) -> Circuits match uniquely
+Property error yok (W/L esit).
+
+------------------------------------------------------------
+27. T6 - PEX
+------------------------------------------------------------
+load / extract all / ext2sim labels on / ext2sim
+box -0.5um -0.5um 2.5um 3.7um / extresist
+ext2spice lvs / ext2spice cthresh 0 / ext2spice extresist on
+ext2spice -o <hucre>_pex.spice
+NAND2: .subckt mylib__nand2_1 A B Y VPWR VGND VPB VNB , 25 C , 0 R
+NOR2 : .subckt mylib__nor2_1  A B Y VPWR VGND VPB VNB , 24 C , 0 R
+Pin sirasi LVS ile ayni. Direnc yok: teller kisa (inverter'da da boyleydi).
+Inverter'a gore daha cok C: daha fazla tel ve difuzyon bolgesi.
+
+------------------------------------------------------------
+28. FONKSIYONEL SIMULASYON
+------------------------------------------------------------
+nand2_func.spice : odevdeki testbench (PEX netlist, tt, 1.8 V, 5 fF yuk)
+nor2_func.spice  : sed 's/nand2/nor2/g' ile kopyalandi (.include ve hucre adi)
+X1 a b y vdd 0 vdd 0 <hucre> -> pin sirasi A B Y VPWR VGND VPB VNB
+ngspice -b nand2_func.spice > nand2_sonuc.txt
+ngspice -b nor2_func.spice  > nor2_sonuc.txt
+
+AB   zaman   NAND2 Y          NOR2 Y
+00   0.8 ns  1.80 V           1.80 V
+10   2.8 ns  1.80 V           3.7e-05 V (~0)
+01   4.8 ns  1.79995 V        8.9e-08 V (~0)
+11   6.8 ns  3.5e-07 V (~0)   1.7e-05 V (~0)
+-> NAND2 sadece AB=11'de 0, NOR2 sadece AB=00'da 1. Dogruluk tablolari OK.
+   Mikrovolt sapmalari sizinti akimlarindan.
+
+Grafikler: nand2_func.png, nor2_func.png (plot v(a) v(b)+2 v(y)+4)
+- NAND2: Y yalnizca 5-7 ns arasinda (A=B=1) asagida.
+  3 ns'de cukur (~0.9 V'a iniyor): B 3.00-3.05 ns'de yukseliyor,
+  A 3.05 ns'de dusmeye basliyor -> ~50 ps boyunca AB=11 -> cikis kisa sure
+  asagi cekiliyor. Cizim hatasi degil; iki girisin ayni anda degismesinden
+  kaynaklanan glitch (hazard).
+- NOR2: Y yalnizca 0-1 ns arasinda (A=B=0) yuksek. 3 ns'de cukur yok,
+  cunku AB=11 iken NOR2'nin cikisi zaten 0 -> glitch aciklamasini dogruluyor.
+- 1, 5, 7 ns'deki kucuk sivri uclar: hizli giris kenari gate-drain
+  kapasitansi uzerinden cikisa kuplajlaniyor (Miller), inverter'daki gibi.
+
+------------------------------------------------------------
+29. ODEV 3 - OZET
+------------------------------------------------------------
+T1  nand2 / nor2 alone : sadece LU.2, LU.3, nwell.4     OK
+T2  test_ctx3_flat     : 0 hata                         OK
+T3  sak-drc.sh (Magic) : CLEAN                          OK
+T3  sak-drc.sh -k      : KLayout CLEAN (pin check dahil) OK
+T4  extraction         : 4 transistor, W/L, pin sirasi  OK
+T5  LVS                : Circuits match uniquely (x2)   OK
+T6  PEX                : 25 C / 24 C, 0 R, ayni pinler  OK
+Fonksiyon              : dogruluk tablolari dogru       OK
+
+Odev 3 teslim dosyalari:
+  mylib__nand2_1.mag, mylib__nor2_1.mag
+  test_ctx3.mag, test_ctx3_flat.mag, test_ctx3_flat.gds, t3_odev3_drc_sonuc.txt
+  mylib__nand2_1_lvs.spice, mylib__nor2_1_lvs.spice
+  mylib__nand2_1_sch.spice, mylib__nor2_1_sch.spice
+  mylib__nand2_1_lvs.log, mylib__nor2_1_lvs.log
+  mylib__nand2_1_pex.spice, mylib__nor2_1_pex.spice
+  nand2_func.spice, nor2_func.spice, nand2_sonuc.txt, nor2_sonuc.txt
+  nand2_func.png, nor2_func.png
+  notes.txt
+
+
+############################################################
+#                        ODEV 4                            #
+#        mux2_top (2:1 MUX) ve fa_top (tam toplayici)      #
+############################################################
+Calisma klasoru: /foss/designs/hw1/layout (odevdeki stdcells yerine,
+hucrelerim burada). Hucre adlari: mylib__inv_1, mylib__nand2_1, mylib__tap_1.
+
+------------------------------------------------------------
+30. INVERTER PIN PEDLERI (on kontrol)
+------------------------------------------------------------
+Odev 4: "each li1 pin pad must cover (x +- 0.085, 1.40 +- 0.085)"
+Odev 1 dokumanindaki pedler kapsamiyordu:
+  A (0.17,1.30)-(0.72,1.47) -> mcon 0.165-0.335 / 1.315-1.485 icin
+                               solda 0.005, ustte 0.015 eksik
+  Y (0.89,1.31)-(1.33,1.49) -> mcon 1.165-1.335 icin sagda 0.005 eksik
+Duzeltme (paint locali):
+  A -> (0.165,1.30)-(0.72,1.49) ; Y -> (0.89,1.31)-(1.34,1.49)
+  A-Y arasi 0.17 degismedi ; Y pedi kenara 1.50-1.34 = 0.16 >= 0.085
+  A pedi PMOS teline (1.72) 0.23
+DRC: sadece LU.2, LU.3, nwell.4 -> OK
+NAND2 pedleri Odev 3'te bu kurala gore cizildigi icin degismedi.
+
+Uyumsuzluk: Odev 4 "inv A = 0.75" varsayiyor, Odev 1 dokumani A'yi
+0.25 track'ine koymus. 0.75'e tasimak mumkun degil: ped 0.835'e uzanir,
+Y teli 0.89'da -> 0.055 < 0.17 (li1 araligi).
+Sonuc: MUX'ta X0.A = 0.5 + 0.25 = 0.75 ; S teli ust satirda metal1 ile
+0.75'ten 1.25 track'ine gecip odevdeki gibi metal2 ile iner.
+
+------------------------------------------------------------
+31. MUX - YERLESIM
+------------------------------------------------------------
+Satir 1:     T1 tap (0) | X0 inv (0.5) | X1 nand2 (2.0) | T2 tap (4.0)
+Satir 2 (v): T3 tap (0) | X2 nand2 (0.5) | X3 nand2 (2.5)
+box values (kuyu +-0.19 ve ray +-0.28 cikarilinca):
+  T1 0-0.5, X0 0.5-2.0, X1 2.0-4.0, T2 4.0-4.5 (y 0..3.20)
+  T3 0-0.5, X2 0.5-2.5, X3 2.5-4.5 (y -3.20..0)
+  -> bosluk / ust uste binme yok ; satirlar VGND'yi (y=0) paylasiyor
+FIXED_BBOX: "units microns" acikken "0 -640 900 640" yazinca Magic
+  900 um sandi (dosyada 0 -64000 90000 64000). "0 -3.20 4.50 3.20"
+  ile duzeltildi. Dosya once 10 nm olcekteydi (0 -320 450 320); 5 nm'lik
+  sekiller eklenince 0 -640 900 640 oldu.
+mux2_flat DRC (yalniz yerlesim): 0 hata
+
+------------------------------------------------------------
+32. MUX - KABLOLAMA
+------------------------------------------------------------
+Olculer: mcon (viali) 0.17 ; via1 Magic'te 0.26 kare ;
+         metal1 / metal2 pedi 0.32 x 0.26 (merkez +-0.16 / +-0.13)
+Pin konumlari: inv A=0.25 (benim), Y=1.25 ; nand2 A=0.75, B=1.25, Y=1.75
+
+SN : mcon X0.Y (1.75,+1.40) ve X1.A (2.75,+1.40) ; metal1 (1.59,1.27)-(2.91,1.53)
+n2 : mcon X2.Y (2.25,-1.40) ve X3.A (3.25,-1.40) ; metal1 (2.09,-1.53)-(3.41,-1.27)
+S  : mcon X0.A (0.75,+1.40) ; metal1 0.59-1.41 ust satirda ; via1 (1.25,+1.40) ;
+     metal2 (1.09,-1.53)-(1.41,1.53) track 1.25 ; full stack X2.A (1.25,-1.40)
+n1 : full stack X1.Y (3.75,+1.40) ve X3.B (3.75,-1.40) ; metal2 (3.59,-1.53)-(3.91,1.53)
+A, B, Y: mcon + metal1 pedi: X1.B (3.25,+1.40), X2.B (1.75,-1.40), X3.Y (4.25,-1.40)
+  (NAND2 simetrik: blok A'sinin X1'in B pinine gitmesi kablolama icin)
+VPWR: via1 (0.25,+-3.20) ; metal2 strap (0.09,-3.33)-(0.41,3.33) tap'lerin ustunde
+VGND: etiket icin metal1 yamasi (2.60,-0.10)-(2.90,0.10) (ray alt hucrelere ait)
+Port: A=1 B=2 S=3 Y=4 (metal1) ; VPWR=5 (metal2) ; VGND=6 (yama)
+Ic etiketler: SN, n2 (metal1), n1 (metal2)
+Aralik: komsu metal1 pedleri arasi 0.18 >= 0.14 ; Y pedi blok kenarina 0.09
+
+Yasadigim hata: via1'i 0.15 (kesik) cizdim -> 12 hata
+  "Via1 width < 0.26 (via.1a + 2 * via.4a)"
+  Magic via1'i kesik + sarma olarak cizdiriyor: 0.15 + 2 x 0.055 = 0.26.
+  (mcon 0.17 ciziliyor.) Butun via1'ler 0.26 kare yapildi.
+mux2_flat DRC (box -1 -4 5.5 4): Total DRC errors found: 0 , No errors found.
+
+------------------------------------------------------------
+33. MUX - EXTRACTION VE SIMULASYON
+------------------------------------------------------------
+extract all / ext2spice lvs / ext2spice cthresh 0 / ext2spice -o mux2_top_pex.spice
+.subckt mux2_top A B S Y VPWR VGND -> pin sirasi dogru
+.spiceinit: set ngbehavior=hsa / set ng_nomodcheck
+mux2_func.spice (odevdeki) ; ngspice -b mux2_func.spice > mux2_sonuc.txt
+
+ S B A | beklenen | olculen [V]
+ 0 0 0 |    0     | 3.54e-07
+ 0 0 1 |    1     | 1.8
+ 0 1 0 |    0     | 5.22e-07
+ 0 1 1 |    1     | 1.8
+ 1 0 0 |    0     | 3.54e-07
+ 1 0 1 |    0     | 7.89e-07
+ 1 1 0 |    1     | 1.79984
+ 1 1 1 |    1     | 1.79995
+-> 8 satirin hepsi dogru.
+Grafik (mux2_func.png): 0-4 ns (S=0) Y A'yi, 4-8 ns (S=1) Y B'yi takip ediyor.
+Kenarlardaki kucuk sivri uclar: Miller kuplaji.
+
+------------------------------------------------------------
+34. FA - YERLESIM VE KABLOLAMA
+------------------------------------------------------------
+Satir 1:     T1 (0) | X2 (0.5) | X4 (2.5) | X6 (4.5) | X8 (6.5) | T2-T5 (8.5,9.0,9.5,10.0)
+Satir 2 (v): T6 (0) | X1 (0.5) | X3 (2.5) | X5 (4.5) | X7 (6.5) | X9 (8.5)
+box values: hucreler tam degiyor, iki satir 10.50 um
+FIXED_BBOX mikronla girildi: "0 -3.20 10.50 3.20" -> dosyada 0 -640 2100 640
+
+Track'ler: +-1.40 pin satiri (sadece komsular), +-1.90 ve +-0.90 (stub ile)
+via1 bastan 0.26 kare.
+VPWR: via1 (0.25,+-3.20), metal2 strap track 0.25
+m2  : satir 1 pin satiri X2.Y 2.25 -> X4.A 3.25 ; m5: X6.Y 6.25 -> X8.A 7.25
+A   : full stack (1.25,+-1.40), metal2 track 1.25 (X2.A - X1.A)
+P   : satir 1 metal1 X4.Y 4.25 -> X6.A 5.25 ; metal2 x=5.25 -> X5.A (5.25,-1.40)
+B   : mcon X1.B (1.75,-1.40), X3.B (3.75,-1.40) ; stub -1.90 ; metal1 -1.90 1.75->3.75
+      (pin satirindan gidemez: arada m1 teli var)
+Cin : ayni, +4.0: X5.B 5.75 -> X7.B 7.75 (arada m4 teli)
+m3  : full stack X3.Y (4.25,-1.40) ; metal2 -> +1.90 (P metal1'inin ustunden,
+      via yok) ; via ; metal1 +1.90 sola 3.75 ; stub -> X4.B (3.75,+1.40)
+m6  : ayni, +4.0: X7.Y (8.25) -> X8.B (7.75)
+m1  : satir 2 pin satiri X1.Y 2.25 -> X3.A 3.25 ; stub 2.25 -> -0.90 ;
+      metal1 sola 1.75 ; via ; metal2 x=1.75 -> X2.B (1.75,+1.40) full stack ;
+      via (1.75,+0.90) ; metal1 +0.90 1.75 -> 9.75 ; via ; metal2 -> X9.B (9.75,-1.40)
+m4  : satir 2 pin satiri X5.Y 6.25 -> X7.A 7.25 ; stub 6.25 -> -0.90 ;
+      metal1 -0.90 5.75 -> 9.25 ; sol: via, metal2 -> X6.B (5.75,+1.40) ;
+      sag: stub -> X9.A (9.25,-1.40)
+S, Cout: mcon + metal1 pedi X8.Y (8.25,+1.40), X9.Y (10.25,-1.40)
+Aralik: komsu metal1/metal2 sekilleri arasi 0.18 ; track'ler arasi 0.24
+Port: A=1 (metal2) B=2 Cin=3 S=4 Cout=5 (metal1) VPWR=6 (metal2) VGND=7 (yama)
+Ic etiketler: m1..m6, P
+fa_flat DRC (box -1 -4 11.5 4): Total DRC errors found: 0 , No errors found.
+
+------------------------------------------------------------
+35. FA - EXTRACTION, FONKSIYON TESTI, ELDE GECIKMESI
+------------------------------------------------------------
+.subckt fa_top A B Cin S Cout VPWR VGND -> pin sirasi dogru
+fa_func.spice (odevdeki) ; ngspice -b fa_func.spice > fa_sonuc.txt
+
+ Cin B A | S Cout bekl. | S [V]      Cout [V]
+  0  0 0 |  0   0       | 3.54e-07   3.54e-07
+  0  0 1 |  1   0       | 1.79981    3.45e-07
+  0  1 0 |  1   0       | 1.79994    6.48e-07
+  0  1 1 |  0   1       | 7.34e-07   1.8
+  1  0 0 |  1   0       | 1.8        4.71e-07
+  1  0 1 |  0   1       | 1.43e-06   1.79979
+  1  1 0 |  0   1       | 4.65e-07   1.79994
+  1  1 1 |  1   1       | 1.8        1.8
+-> 8 satirin hepsinde S ve Cout dogru.
+Grafik (fa_func.png): S tek sayida giris 1 iken, Cout en az iki giris 1 iken
+yuksek. 4 ns'de A, B, Cin ayni anda degistigi icin Cout'ta kisa glitch.
+
+Elde gecikmesi: fa_carry.spice (A=1, B=0 -> P=1 ; Cout = Cin, S = Cin')
+ngspice -b fa_carry.spice > fa_carry_sonuc.txt
+  tc_rise = 130.2 ps   (Cin yukselir -> Cout yukselir)
+  tc_fall = 127.0 ps   (Cin duser    -> Cout duser)
+  ts_fall = 173.5 ps   (Cin yukselir -> S duser)
+  ts_rise = 168.4 ps   (Cin duser    -> S yukselir)
+  ortalama: elde ~129 ps , toplam ~171 ps
+Yorum:
+- Cout yolu: Cin -> X5 -> m4 -> X9 -> Cout (2 NAND)
+  S yolu   : Cin -> X5 -> m4 -> X6/X7 -> m5/m6 -> X8 -> S (3 NAND)
+  -> bir NAND fazlasi ~42 ps farki aciklar.
+- NAND basina ~65 ps, inverter'in FO4 gecikmesinden (~54 ps) buyuk:
+  seri NMOS yigini, m4'un 3 gate (X6, X7, X9) surmesi, uzun m1/m4 telleri.
+- Toplayici zincirinde sadece Cout tasinir: N bitlik zincir ~ N x 129 ps
+  (8 bit ~ 1 ns).
+Grafik (fa_carry.png): Cin yukselince once m4 (v(xdut.m4)) duser, ardindan
+Cout yukselir ve S duser -> m4 etiketi dogru yerde.
+
+------------------------------------------------------------
+36. ODEV 4 - OZET
+------------------------------------------------------------
+On kontrol  : inverter pedleri mcon'u kapsayacak sekilde buyutuldu   OK
+MUX yerlesim: hucreler tam degiyor, DRC 0                             OK
+MUX kablo   : DRC 0 (via1 0.26 duzeltmesinden sonra)                  OK
+MUX SPICE   : pin sirasi dogru, 8/8 satir dogru                       OK
+FA yerlesim : hucreler tam degiyor                                    OK
+FA kablo    : DRC 0                                                   OK
+FA SPICE    : pin sirasi dogru, 8/8 satir (S ve Cout) dogru           OK
+Elde gecik. : tc ~129 ps, ts ~171 ps                                  OK
+
+Odev 4 teslim dosyalari:
+  mylib__inv_1.mag (pedleri buyutulmus), mylib__nand2_1.mag, mylib__tap_1.mag
+  mux2_top.mag, fa_top.mag
+  mux2_top_pex.spice, fa_top_pex.spice, .spiceinit
+  mux2_func.spice, fa_func.spice, fa_carry.spice
+  mux2_sonuc.txt, fa_sonuc.txt, fa_carry_sonuc.txt
+  mux2_func.png, fa_func.png, fa_carry.png
+  notes.txt

@@ -1,0 +1,140 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1796756151
+<< nwell >>
+rect -38 290 438 640
+<< pwell >>
+rect 0 0 400 290
+<< nmos >>
+rect 135 80 165 220
+rect 235 80 265 220
+<< pmos >>
+rect 135 344 165 584
+rect 235 344 265 584
+<< ndiff >>
+rect 76 204 135 220
+rect 76 96 88 204
+rect 122 96 135 204
+rect 76 80 135 96
+rect 165 80 235 220
+rect 265 204 363 220
+rect 265 112 317 204
+rect 351 112 363 204
+rect 265 80 363 112
+<< pdiff >>
+rect 76 568 135 584
+rect 76 360 88 568
+rect 122 360 135 568
+rect 76 344 135 360
+rect 165 524 235 584
+rect 165 360 183 524
+rect 217 360 235 524
+rect 165 344 235 360
+rect 265 568 363 584
+rect 265 416 317 568
+rect 351 416 363 568
+rect 265 344 363 416
+<< ndiffc >>
+rect 88 96 122 204
+rect 317 112 351 204
+<< pdiffc >>
+rect 88 360 122 568
+rect 183 360 217 524
+rect 317 416 351 568
+<< poly >>
+rect 135 584 165 610
+rect 235 584 265 610
+rect 135 310 165 344
+rect 235 310 265 344
+rect 123 294 177 310
+rect 123 260 133 294
+rect 167 260 177 294
+rect 123 244 177 260
+rect 223 294 277 310
+rect 223 260 233 294
+rect 267 260 277 294
+rect 223 244 277 260
+rect 135 220 165 244
+rect 235 220 265 244
+rect 135 54 165 80
+rect 235 54 265 80
+<< polycont >>
+rect 133 260 167 294
+rect 233 260 267 294
+<< locali >>
+rect 0 657 400 696
+rect 0 623 33 657
+rect 67 623 133 657
+rect 167 623 233 657
+rect 267 623 333 657
+rect 367 623 400 657
+rect 0 584 400 623
+rect 88 568 122 584
+rect 317 568 351 584
+rect 88 344 122 360
+rect 183 524 217 540
+rect 317 400 351 416
+rect 217 360 351 366
+rect 183 332 351 360
+rect 317 298 351 332
+rect 117 294 183 298
+rect 117 260 133 294
+rect 167 260 183 294
+rect 217 294 283 298
+rect 217 260 233 294
+rect 267 260 283 294
+rect 317 260 368 298
+rect 88 204 122 220
+rect 317 204 351 260
+rect 317 96 351 112
+rect 88 56 122 96
+rect 0 17 400 56
+rect 0 -17 33 17
+rect 67 -17 133 17
+rect 167 -17 233 17
+rect 267 -17 333 17
+rect 367 -17 400 17
+rect 0 -56 400 -17
+<< viali >>
+rect 33 623 67 657
+rect 133 623 167 657
+rect 233 623 267 657
+rect 333 623 367 657
+rect 33 -17 67 17
+rect 133 -17 167 17
+rect 233 -17 267 17
+rect 333 -17 367 17
+<< metal1 >>
+rect 0 657 400 696
+rect 0 623 33 657
+rect 67 623 133 657
+rect 167 623 233 657
+rect 267 623 333 657
+rect 367 623 400 657
+rect 0 584 400 623
+rect 0 17 400 56
+rect 0 -17 33 17
+rect 67 -17 133 17
+rect 167 -17 233 17
+rect 267 -17 333 17
+rect 367 -17 400 17
+rect 0 -56 400 -17
+<< labels >>
+rlabel locali 117 260 183 298 0 A
+port 1 nsew signal input
+rlabel locali 217 260 283 298 0 B
+port 2 nsew signal input
+rlabel locali 317 260 368 298 0 Y
+port 3 nsew signal output
+rlabel metal1 0 584 400 696 0 VPWR
+port 4 nsew power bidirectional
+rlabel metal1 0 -56 400 56 0 VGND
+port 5 nsew ground bidirectional
+rlabel nwell 20 400 60 440 0 VPB
+port 6 nsew power bidirectional
+rlabel pwell 20 160 60 200 0 VNB
+port 7 nsew ground bidirectional
+<< properties >>
+string FIXED_BBOX 0 0 400 640
+<< end >>

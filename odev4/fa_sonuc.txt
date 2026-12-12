@@ -1,0 +1,68 @@
+Warning: m=xx on .subckt line will override multiplier m hierarchy!
+
+
+Note: Compatibility modes selected: hs a
+
+
+Circuit: * fa_func.spice : functional test of fa_top
+
+option SCALE: Scale is set to 1e-06 for instance and model parameters
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+a                                            0
+b                                            0
+cin                                          0
+xdut.p                             3.54078e-07
+xdut.m3                                    1.8
+xdut.m2                                    1.8
+xdut.m5                                    1.8
+xdut.m4                                    1.8
+xdut.m6                                    1.8
+s                                  3.54078e-07
+cout                               3.54078e-07
+xdut.m1                                    1.8
+vc#branch                                    0
+vb#branch                                    0
+va#branch                                    0
+vdd#branch                        -5.51538e-10
+
+ Reference value :  0.00000e+00 Reference value :  1.30150e-09 Reference value :  2.68250e-09 Reference value :  4.02650e-09 Reference value :  5.34350e-09 Reference value :  6.71550e-09
+Warning: command 'plot' is not available during batch simulation, ignored!
+    You may use Gnuplot instead.
+
+
+No. of Data Rows : 8050
+s0                  =  3.54078e-07
+s1                  =  1.79981e+00
+s2                  =  1.79994e+00
+s3                  =  7.34231e-07
+s4                  =  1.80000e+00
+s5                  =  1.42850e-06
+s6                  =  4.65395e-07
+s7                  =  1.80000e+00
+c0                  =  3.54078e-07
+c1                  =  3.44603e-07
+c2                  =  6.47770e-07
+c3                  =  1.80000e+00
+c4                  =  4.70953e-07
+c5                  =  1.79979e+00
+c6                  =  1.79994e+00
+c7                  =  1.80000e+00
+ Cin B A | S Cout expected | S [V] Cout [V]
+ 0 0 0 | 0 0 | 3.54078E-07 3.54078E-07
+ 0 0 1 | 1 0 | 1.79981 3.44603E-07
+ 0 1 0 | 1 0 | 1.79994 6.4777E-07
+ 0 1 1 | 0 1 | 7.3423E-07 1.8
+ 1 0 0 | 1 0 | 1.8 4.70953E-07
+ 1 0 1 | 0 1 | 1.4285E-06 1.79979
+ 1 1 0 | 0 1 | 4.65395E-07 1.79994
+ 1 1 1 | 1 1 | 1.8 1.8
+Note: Simulation executed from .control section 
